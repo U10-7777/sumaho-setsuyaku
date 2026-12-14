@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スマホ料金診断（試作）</title>
+<meta name="claude:search" content="今の月額料金とデータ使用量、通話の仕方を入れると、格安SIMやサブブランドに乗り換えた場合の年間節約額と合うプランを3つ出す診断ツールの試作。結果カードと全プランの比較表があり、料金は確認日と出典付きのデータから計算する。携帯料金シミュレーター、格安SIM比較に近いページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#12303d);--ink:light-dark(#13242e,#e8f1f4);
+ --sub:light-dark(#44606e,#9fb8c3);--line:light-dark(#d5dccf,#24414e);--card:light-dark(#ffffff,#132a35);
+ --brown:light-dark(#a8551b,#e08d52);--acc:light-dark(#d6127e,#ff4fa8);--good:light-dark(#0f7a4a,#4fd18f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Overpass","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}
+a{color:var(--acc)}
+.pr{background:var(--ink);color:var(--bg);font-size:13px;padding:6px 16px;text-align:center}
+header{background:var(--sea);padding:28px 16px 0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1{font:900 clamp(30px,5vw,48px)/1.1 "Noto Sans JP",sans-serif;margin:0 0 8px;letter-spacing:.01em}
+.lead{margin:0 0 20px;color:var(--sub);max-width:62ch}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;padding-bottom:28px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+form,.res{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 1px 0 var(--line)}
+fieldset{border:0;padding:0;margin:0 0 16px}
+legend,label.t{font-weight:700;font-size:15px;margin-bottom:6px;display:block}
+.hint{font-size:13px;color:var(--sub);margin:2px 0 6px}
+input[type=number]{font:inherit;font-size:18px;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-block;min-height:44px;padding:10px 14px;border:2px solid var(--line);border-radius:999px;font-size:15px;cursor:pointer;background:var(--bg)}
+.chips input:checked+span{border-color:var(--acc);background:var(--acc);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--brown);outline-offset:2px}
+.big{font:800 clamp(34px,6vw,56px)/1 "Overpass",sans-serif;color:var(--good);margin:6px 0 2px}
+.big.neg{color:var(--brown)}
+.res h2{font-size:15px;margin:0;color:var(--sub);font-weight:500}
+.cards{display:grid;gap:12px;margin-top:16px}
+.c{border:2px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.c.top{border-color:var(--acc)}
+.c b{font-size:17px}.c .br{font-size:13px;color:var(--sub)}
+.c .m{text-align:end;font:800 22px/1.1 "Overpass",sans-serif}.c .m small{display:block;font:600 13px "Noto Sans JP";color:var(--good)}
+.c ul{grid-column:1/-1;margin:6px 0 0;padding-left:1.2em;font-size:14px}
+.c .go{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:6px;font-size:13px;color:var(--sub)}
+.c .go a{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px;font-size:14px}
+.tag{font-size:12px;border:1px solid var(--brown);color:var(--brown);border-radius:6px;padding:0 6px;margin-left:6px;white-space:nowrap}
+section{padding:36px 0;border-top:1px solid var(--line)}
+section h2{font:800 26px/1.2 "Noto Sans JP",sans-serif;margin:0 0 6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:500}
+td.n{text-align:end;font-family:"Overpass",sans-serif;font-weight:600;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:var(--sea);margin-top:4px}.bar i{display:block;height:100%;border-radius:4px;background:var(--brown)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.cols div{background:var(--card);border-radius:12px;padding:16px}
+.cols h3{margin:0 0 6px;font-size:17px}
+footer{background:var(--ink);color:var(--bg);padding:24px 0;font-size:13px}
+footer a{color:var(--bg)}
+.empty{color:var(--sub)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--sub)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.c{transition:border-color .2s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="pr">PR：このページには広告（アフィリエイトリンク）が含まれます。並び順は月額の安さだけで決めています。</div>
+<header>
+ <div class="wrap">
+  <h1>スマホ代、乗り換えると年いくら浮く？</h1>
+  <p class="lead">今の月額とデータ量、電話の使い方を選ぶだけ。主要11ブランドの料金から、あなたの使い方で安くなるプランを3つ出します。</p>
+  <div class="hero">
+   <form id="f" autocomplete="off">
+    <fieldset>
+     <label class="t" for="cur">今の月額料金（端末代を除く）</label>
+     <p class="hint">請求書やアプリの「通信料」の合計。分からなければ大手の平均的な額として7,500円で試せます。</p>
+     <input id="cur" type="number" inputmode="numeric" min="0" step="100" value="7500">
+    </fieldset>
+    <fieldset><legend>毎月のデータ使用量</legend><p class="hint">動画をよく見るなら20GB以上、ほぼWi-Fiなら3GB以下が目安です。</p><div class="chips" id="gb"></div></fieldset>
+    <fieldset><legend>電話の使い方</legend><div class="chips" id="call"></div></fieldset>
+    <fieldset><legend>当てはまるもの（いくつでも）</legend><div class="chips" id="disc"></div></fieldset>
+    <fieldset><legend>重視すること</legend><div class="chips" id="pri"></div></fieldset>
+   </form>
+   <div class="res" id="res" aria-live="polite"></div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <section id="all"><h2>全プランの比較</h2><p class="lead" id="allLead"></p><div class="scroll" id="tbl"></div></section>
+ <section>
+  <h2>乗り換え前に知っておきたいこと</h2>
+  <div class="cols">
+   <div><h3>電話番号はそのまま</h3><p>今の会社でMNP予約番号を取るか、乗り換え先の「ワンストップ」手続きを使えば、番号を変えずに移れます。</p></div>
+   <div><h3>端末の分割払いは続く</h3><p>今のスマホの残りの分割代金は、乗り換えても払い続けます。この診断の月額には含めていません。</p></div>
+   <div><h3>格安SIMは昼に遅くなりやすい</h3><p>MVNO（IIJmio、mineo、日本通信SIM）は、昼休みや夕方に通信が遅くなることがあります。気になるなら「混雑時も速く」を選んでください。</p></div>
+  </div>
+ </section>
+ <section>
+  <h2>計算の前提</h2>
+  <p id="basis"></p>
+ </section>
+</main>
+<footer><div class="wrap">試作版：料金データは確認日時点のもので、公開前に各社の公式サイトで再確認します。リンクは各社の公式ページ（試作のため広告リンクではありません）。</div></footer>
+<script>
+{
+const GB=[[1,"1GB以下"],[3,"〜3GB"],[5,"〜5GB"],[10,"〜10GB"],[20,"〜20GB"],[30,"〜30GB"],[50,"〜50GB"],[9999,"それ以上・無制限"]];
+const CALL=[["none","ほぼしない"],["5min","5分以内が多い"],["10min","10分以内が多い"],["unlimited","長電話もする"]];
+const DISC=[["hikari_sb","ソフトバンク光・Air"],["hikari_au","auひかりなどauのネット"],["family","家族も同じ会社にする"],["paypay","PayPayカードで払う"],["aupay","au PAYカードで払う"]];
+const PRI=[["cheap","とにかく安く"],["speed","混雑時も速く"],["store","店舗で相談したい"]];
+const LV={none:0,"5min":1,"10min":2,unlimited:3};
+const CALLTXT={none:"通話は30秒22円前後",["5min"]:"5分以内の通話が無料","10min":"10分以内の通話が無料",unlimited:"通話かけ放題"};
+const TYPE={carrier:"キャリア",sub:"サブブランド",mvno:"格安SIM（MVNO）"};
+const yen=n=>n.toLocaleString("ja-JP")+"円";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chips=(id,list,type,def)=>{document.getElementById(id).innerHTML=list.map(([v,t])=>`<label><input type="${type}" name="${id}" value="${v}" ${(Array.isArray(def)?def.includes(v):def===v)?"checked":""}><span>${t}</span></label>`).join("")};
+chips("gb",GB.map(([v,t])=>[String(v),t]),"radio","20");
+chips("call",CALL,"radio","5min");
+chips("disc",DISC,"checkbox",[]);
+chips("pri",PRI,"radio","cheap");
+const today=(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`})();
+let DATA=null;
+
+function calc(p,gb,call,disc){
+ const tier=p.tiers.find(t=>t.gb>=gb);
+ if(!tier)return null;
+ let price=tier.price,lines=[],warn=[];
+ if(LV[p.call]<LV[call]){
+  const opt=p.callOptions.filter(o=>LV[o.cover]>=LV[call]).sort((a,b)=>a.price-b.price)[0];
+  if(!opt)return null;
+  price+=opt.price;lines.push(`${opt.name}（月${yen(opt.price)}）を追加`);
+  if(!opt.verified)warn.push(`${opt.name}の料金は未確認`);
+ }
+ const used=new Set();
+ for(const d of p.discounts){
+  if(d.until&&today>d.until)continue;
+  if(d.key!=="always"&&!disc.includes(d.key))continue;
+  if(d.group){if(used.has(d.group))continue;used.add(d.group)}
+  price-=d.amount;lines.push(`${d.label} −${yen(d.amount)}${d.until?`（${d.until.slice(5).replace("-","/")}まで）`:""}`);
+ }
+ return {p,price,tier,lines,warn};
+}
+
+function run(){
+ if(!DATA)return;
+ const f=new FormData(document.getElementById("f"));
+ const cur=Math.max(0,Number(f.get("cur")||document.getElementById("cur").value)||0);
+ const gb=Number(f.get("gb")),call=f.get("call"),pri=f.get("pri"),disc=f.getAll("disc");
+ let rows=DATA.plans.map(p=>calc(p,gb,call,disc)).filter(Boolean);
+ const all=rows.slice().sort((a,b)=>a.price-b.price);
+ if(pri==="store")rows=rows.filter(r=>r.p.store);
+ if(pri==="speed")rows=rows.filter(r=>r.p.type!=="mvno");
+ rows.sort((a,b)=>a.price-b.price);
+ const top=rows.slice(0,3);
+ const res=document.getElementById("res");
+ if(!top.length){res.innerHTML=`<h2>条件に合うプランが見つかりませんでした</h2><p class="empty">データ量や重視することを変えてみてください。</p>`;}
+ else{
+  const save=(cur-top[0].price)*12;
+  res.innerHTML=`<h2>${save>0?"いちばん安いプランに変えると、年間で":"今の料金と比べると、年間で"}</h2>
+  <p class="big ${save>0?"":"neg"}">${save>0?yen(save)+" 安く":yen(-save)+" 高く"}</p>
+  <p class="hint">今の月額 ${yen(cur)} との差 × 12か月の試算です。</p>
+  <div class="cards">${top.map((r,i)=>card(r,cur,i===0,gb,call)).join("")}</div>`;
+ }
+ const max=Math.max(...all.map(r=>r.price),cur);
+ document.getElementById("allLead").textContent=`データ${GB.find(g=>g[0]===gb)[1]}、電話「${CALL.find(c=>c[0]===call)[1]}」の条件で使える${all.length}プランを月額の安い順に並べています。`;
+ document.getElementById("tbl").innerHTML=`<table class="stack"><thead><tr><th>プラン</th><th>回線</th><th>月額</th><th>年間の差額</th><th>確認</th></tr></thead><tbody>${
+  all.map(r=>`<tr><td><b>${esc(r.p.brand)}</b> ${esc(r.p.plan)}<div class="bar"><i style="width:${(r.price/max*100).toFixed(1)}%"></i></div></td><td>${TYPE[r.p.type]}${r.p.store?"・店舗あり":""}</td><td class="n">${yen(r.price)}</td><td class="n">${(cur-r.price)*12>=0?"−":"+"}${yen(Math.abs((cur-r.price)*12))}</td><td>${statusTxt(r.p.source.status)}</td></tr>`).join("")
+ }</tbody></table>`;
+}
+const statusTxt=s=>({official:"公式で確認",secondary:"二次情報",partial:"一部未確認"}[s]);
+
+function card(r,cur,first,gb,call){
+ const p=r.p,why=[];
+ why.push(`${TYPE[p.type]}${p.store?"で店舗あり":"・オンライン中心"}`);
+ why.push(r.tier.gb>=9999?"データ無制限":`データ${r.tier.gb}GBまでの料金`);
+ why.push(p.callNote?`${CALLTXT[p.call]}（${p.callNote}）`:CALLTXT[p.call]);
+ const notes=[...r.lines,...p.notes,...r.warn];
+ return `<div class="c${first?" top":""}">
+  <div><b>${esc(p.plan)}</b><div class="br">${esc(p.brand)}${p.source.status!=="official"?`<span class="tag">${statusTxt(p.source.status)}</span>`:""}</div></div>
+  <div class="m">${yen(r.price)}<small>年${yen(Math.max(0,(cur-r.price)*12))}お得</small></div>
+  <ul>${why.map(w=>`<li>${esc(w)}</li>`).join("")}${notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>
+  <div class="go"><a href="${esc(p.source.url)}" target="_blank" rel="noopener">料金の出典を見る</a><span>公開時は各社の申込ページ（広告）へのボタンになります</span></div>
+ </div>`;
+}
+
+document.getElementById("f").addEventListener("input",run);
+document.getElementById("f").addEventListener("submit",e=>e.preventDefault());
+fetch("plans.json").then(r=>r.json()).then(d=>{
+ DATA=d;
+ document.getElementById("basis").textContent=`料金は${d.checked}に各社の公式サイトなどで確認した税込の月額です。${d.note.split("。")[1]}。データ量は、使う量が収まるいちばん安い段階で計算し、電話はプランに含まれる無料通話で足りなければ最も安い通話オプションを足しています。期限つきの割引は期限を過ぎると自動で外れます。`;
+ run();
+}).catch(()=>{document.getElementById("res").innerHTML=`<p class="empty">料金データを読み込めませんでした。</p>`});
+}
+</script>
+</body>
+</html>

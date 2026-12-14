@@ -1,0 +1,604 @@
+{
+ "checked": "2026-12-14",
+ "note": "税込の月額。端末代・事務手数料・期間限定キャンペーン・ポイント還元は含まない。status: official=公式で確認 / secondary=報道など二次情報 / partial=一部未確認",
+ "plans": [
+  {
+   "id": "ahamo",
+   "brand": "ahamo",
+   "plan": "ahamo（段階制）",
+   "type": "carrier",
+   "store": false,
+   "tiers": [
+    {
+     "gb": 40,
+     "price": 3135
+    },
+    {
+     "gb": 60,
+     "price": 4125
+    },
+    {
+     "gb": 120,
+     "price": 5115
+    }
+   ],
+   "call": "5min",
+   "callOptions": [
+    {
+     "cover": "unlimited",
+     "name": "かけ放題オプション",
+     "price": 1100,
+     "verified": true
+    }
+   ],
+   "discounts": [],
+   "notes": [
+    "2026年12月から段階制の新料金",
+    "ドコモ回線。手続きは基本オンライン"
+   ],
+   "source": {
+    "url": "https://ahamo.com/new-ahamo/index.html",
+    "status": "official"
+   }
+  },
+  {
+   "id": "rakuten",
+   "brand": "楽天モバイル",
+   "plan": "Rakuten最強プラン",
+   "type": "carrier",
+   "store": true,
+   "tiers": [
+    {
+     "gb": 3,
+     "price": 1078
+    },
+    {
+     "gb": 20,
+     "price": 2178
+    },
+    {
+     "gb": 9999,
+     "price": 3278
+    }
+   ],
+   "call": "unlimited",
+   "callNote": "Rakuten Linkアプリで発信した場合",
+   "callOptions": [],
+   "discounts": [
+    {
+     "key": "family",
+     "label": "最強家族割",
+     "amount": 110
+    }
+   ],
+   "notes": [
+    "無制限でも混雑時は速度制御の場合あり",
+    "かけ放題はRakuten Linkアプリ利用が条件"
+   ],
+   "source": {
+    "url": "https://network.mobile.rakuten.co.jp/fee/saikyo-plan/",
+    "status": "official"
+   }
+  },
+  {
+   "id": "linemo-best",
+   "brand": "LINEMO",
+   "plan": "LINEMOベストプラン",
+   "type": "sub",
+   "store": false,
+   "tiers": [
+    {
+     "gb": 3,
+     "price": 990
+    },
+    {
+     "gb": 10,
+     "price": 2090
+    }
+   ],
+   "call": "none",
+   "callOptions": [
+    {
+     "cover": "5min",
+     "name": "通話準定額",
+     "price": 550,
+     "verified": true
+    },
+    {
+     "cover": "unlimited",
+     "name": "通話定額",
+     "price": 1650,
+     "verified": true
+    }
+   ],
+   "discounts": [],
+   "notes": [
+    "10GBを超えると速度制限",
+    "オンライン専用"
+   ],
+   "source": {
+    "url": "https://www.bcnretail.com/useful/detail/id=682122",
+    "status": "secondary"
+   }
+  },
+  {
+   "id": "linemo-v",
+   "brand": "LINEMO",
+   "plan": "LINEMOベストプランV",
+   "type": "sub",
+   "store": false,
+   "tiers": [
+    {
+     "gb": 30,
+     "price": 2970
+    }
+   ],
+   "call": "5min",
+   "callOptions": [
+    {
+     "cover": "unlimited",
+     "name": "通話定額",
+     "price": 1100,
+     "verified": true
+    }
+   ],
+   "discounts": [],
+   "notes": [
+    "30GBを超えると速度制限",
+    "オンライン専用"
+   ],
+   "source": {
+    "url": "https://www.linemo.jp/info/press/2025/25012201.html",
+    "status": "official"
+   }
+  },
+  {
+   "id": "uq-toku2",
+   "brand": "UQ mobile",
+   "plan": "トクトクプラン2",
+   "type": "sub",
+   "store": true,
+   "tiers": [
+    {
+     "gb": 5,
+     "price": 2948
+    },
+    {
+     "gb": 30,
+     "price": 4048
+    }
+   ],
+   "call": "none",
+   "callOptions": [
+    {
+     "cover": "10min",
+     "name": "通話放題ライト",
+     "price": 880,
+     "verified": true
+    },
+    {
+     "cover": "unlimited",
+     "name": "通話放題",
+     "price": 1980,
+     "verified": true
+    }
+   ],
+   "discounts": [
+    {
+     "key": "hikari_au",
+     "label": "自宅セット割",
+     "amount": 1100,
+     "group": "uq-set"
+    },
+    {
+     "key": "family",
+     "label": "家族セット割",
+     "amount": 550,
+     "group": "uq-set"
+    },
+    {
+     "key": "aupay",
+     "label": "au PAYカードお支払い割",
+     "amount": 220
+    }
+   ],
+   "notes": [
+    "5GB以下の月は1,100円引きが自動で入る",
+    "自宅セット割と家族セット割は併用不可"
+   ],
+   "source": {
+    "url": "https://www.uqwimax.jp/mobile/plan/tokutoku2/",
+    "status": "official"
+   }
+  },
+  {
+   "id": "uq-komikomi",
+   "brand": "UQ mobile",
+   "plan": "コミコミプランバリュー",
+   "type": "sub",
+   "store": true,
+   "tiers": [
+    {
+     "gb": 35,
+     "price": 3828
+    }
+   ],
+   "call": "10min",
+   "callOptions": [
+    {
+     "cover": "unlimited",
+     "name": "通話放題",
+     "price": 1210,
+     "verified": false
+    }
+   ],
+   "discounts": [],
+   "notes": [
+    "セット割の対象外",
+    "余ったデータは翌月へ繰り越し"
+   ],
+   "source": {
+    "url": "https://www.uqwimax.jp/mobile/oshiete/komikomi/",
+    "status": "official"
+   }
+  },
+  {
+   "id": "ym-s",
+   "brand": "ワイモバイル",
+   "plan": "シンプル3 S",
+   "type": "sub",
+   "store": true,
+   "tiers": [
+    {
+     "gb": 5,
+     "price": 3278
+    }
+   ],
+   "call": "none",
+   "callOptions": [
+    {
+     "cover": "10min",
+     "name": "だれとでも定額+",
+     "price": 880,
+     "verified": true
+    }
+   ],
+   "discounts": [
+    {
+     "key": "always",
+     "label": "シンプル3特別割引",
+     "amount": 220,
+     "until": "2026-12-31"
+    },
+    {
+     "key": "hikari_sb",
+     "label": "おうち割 光セット(A)",
+     "amount": 1650
+    },
+    {
+     "key": "paypay",
+     "label": "PayPayカード割",
+     "amount": 330
+    }
+   ],
+   "notes": [
+    "5GBを超えると最大300kbps"
+   ],
+   "source": {
+    "url": "https://www.ymobile.jp/sp/price_info_2026/pdf/price_table_simple3.pdf",
+    "status": "official"
+   }
+  },
+  {
+   "id": "ym-m",
+   "brand": "ワイモバイル",
+   "plan": "シンプル3 M",
+   "type": "sub",
+   "store": true,
+   "tiers": [
+    {
+     "gb": 30,
+     "price": 4378
+    }
+   ],
+   "call": "none",
+   "callOptions": [
+    {
+     "cover": "10min",
+     "name": "だれとでも定額+",
+     "price": 880,
+     "verified": true
+    }
+   ],
+   "discounts": [
+    {
+     "key": "always",
+     "label": "シンプル3特別割引",
+     "amount": 220,
+     "until": "2026-12-31"
+    },
+    {
+     "key": "hikari_sb",
+     "label": "おうち割 光セット(A)",
+     "amount": 1650
+    },
+    {
+     "key": "paypay",
+     "label": "PayPayカード割",
+     "amount": 330
+    }
+   ],
+   "notes": [
+    "30GBを超えると最大1Mbps"
+   ],
+   "source": {
+    "url": "https://www.ymobile.jp/sp/price_info_2026/pdf/price_table_simple3.pdf",
+    "status": "official"
+   }
+  },
+  {
+   "id": "ym-l",
+   "brand": "ワイモバイル",
+   "plan": "シンプル3 L",
+   "type": "sub",
+   "store": true,
+   "tiers": [
+    {
+     "gb": 35,
+     "price": 5478
+    }
+   ],
+   "call": "10min",
+   "callOptions": [],
+   "discounts": [
+    {
+     "key": "always",
+     "label": "シンプル3特別割引",
+     "amount": 220,
+     "until": "2026-12-31"
+    },
+    {
+     "key": "hikari_sb",
+     "label": "おうち割 光セット(A)",
+     "amount": 1650
+    },
+    {
+     "key": "paypay",
+     "label": "PayPayカード割",
+     "amount": 330
+    }
+   ],
+   "notes": [
+    "35GBを超えると最大1Mbps"
+   ],
+   "source": {
+    "url": "https://www.ymobile.jp/sp/price_info_2026/pdf/price_table_simple3.pdf",
+    "status": "official"
+   }
+  },
+  {
+   "id": "iijmio",
+   "brand": "IIJmio",
+   "plan": "ギガプラン 音声",
+   "type": "mvno",
+   "store": false,
+   "tiers": [
+    {
+     "gb": 2,
+     "price": 850
+    },
+    {
+     "gb": 5,
+     "price": 950
+    },
+    {
+     "gb": 10,
+     "price": 1400
+    },
+    {
+     "gb": 15,
+     "price": 1600
+    },
+    {
+     "gb": 25,
+     "price": 2000
+    },
+    {
+     "gb": 35,
+     "price": 2400
+    },
+    {
+     "gb": 45,
+     "price": 3300
+    },
+    {
+     "gb": 55,
+     "price": 3900
+    }
+   ],
+   "call": "none",
+   "callOptions": [
+    {
+     "cover": "5min",
+     "name": "通話定額5分+",
+     "price": 500,
+     "verified": true
+    },
+    {
+     "cover": "10min",
+     "name": "通話定額10分+",
+     "price": 700,
+     "verified": true
+    },
+    {
+     "cover": "unlimited",
+     "name": "かけ放題+",
+     "price": 1400,
+     "verified": true
+    }
+   ],
+   "discounts": [
+    {
+     "key": "family",
+     "label": "家族割引（2回線以上）",
+     "amount": 100
+    }
+   ],
+   "notes": [
+    "容量は契約時に選ぶ（使った分ではない）",
+    "昼休みなど混雑時は遅くなりやすい"
+   ],
+   "source": {
+    "url": "https://help.iijmio.jp/answer/602dc1d407f19b0012186e68/",
+    "status": "official"
+   }
+  },
+  {
+   "id": "mineo",
+   "brand": "mineo",
+   "plan": "マイピタ デュアル",
+   "type": "mvno",
+   "store": false,
+   "tiers": [
+    {
+     "gb": 3,
+     "price": 1298
+    },
+    {
+     "gb": 7,
+     "price": 1518
+    },
+    {
+     "gb": 15,
+     "price": 1958
+    },
+    {
+     "gb": 30,
+     "price": 2178
+    },
+    {
+     "gb": 50,
+     "price": 2948
+    }
+   ],
+   "call": "none",
+   "callOptions": [
+    {
+     "cover": "10min",
+     "name": "10分かけ放題",
+     "price": 550,
+     "verified": true
+    },
+    {
+     "cover": "unlimited",
+     "name": "時間無制限かけ放題",
+     "price": 1210,
+     "verified": true
+    }
+   ],
+   "discounts": [],
+   "notes": [
+    "昼休みなど混雑時は遅くなりやすい"
+   ],
+   "source": {
+    "url": "https://mineo.jp/price/mypita/",
+    "status": "official"
+   }
+  },
+  {
+   "id": "nihon-290",
+   "brand": "日本通信SIM",
+   "plan": "合理的シンプル290プラン",
+   "type": "mvno",
+   "store": false,
+   "tiers": [
+    {
+     "gb": 1,
+     "price": 290
+    }
+   ],
+   "call": "none",
+   "callOptions": [],
+   "discounts": [],
+   "notes": [
+    "1GBを超える分の料金は計算に含めていない"
+   ],
+   "source": {
+    "url": "https://www.nihontsushin.com/",
+    "status": "partial"
+   }
+  },
+  {
+   "id": "nihon-gori",
+   "brand": "日本通信SIM",
+   "plan": "合理的みんなのプラン／50GBプラン",
+   "type": "mvno",
+   "store": false,
+   "tiers": [
+    {
+     "gb": 20,
+     "price": 1390
+    },
+    {
+     "gb": 50,
+     "price": 2178
+    }
+   ],
+   "call": "5min",
+   "callNote": "5分かけ放題か月70分無料のどちらか",
+   "callOptions": [
+    {
+     "cover": "unlimited",
+     "name": "通話かけ放題オプション",
+     "price": 1600,
+     "verified": false
+    }
+   ],
+   "discounts": [],
+   "notes": [
+    "無料通話は5分/回か月70分までを選ぶ"
+   ],
+   "source": {
+    "url": "https://www.nihontsushin.com/plan/planminna.html",
+    "status": "official"
+   }
+  },
+  {
+   "id": "povo",
+   "brand": "povo",
+   "plan": "povo2.0（20GB／30日を毎月購入）",
+   "type": "sub",
+   "store": false,
+   "tiers": [
+    {
+     "gb": 20,
+     "price": 2700
+    }
+   ],
+   "call": "none",
+   "callOptions": [
+    {
+     "cover": "5min",
+     "name": "5分以内通話かけ放題",
+     "price": 550,
+     "verified": true
+    },
+    {
+     "cover": "unlimited",
+     "name": "通話かけ放題",
+     "price": 1650,
+     "verified": true
+    }
+   ],
+   "discounts": [],
+   "notes": [
+    "基本料0円。データは期間つきトッピングを自分で買う",
+    "他の容量のトッピング価格は未確認"
+   ],
+   "source": {
+    "url": "https://povo.jp/20G_30d_welcome/",
+    "status": "partial"
+   }
+  }
+ ]
+}
